@@ -1,0 +1,57 @@
+"""Configuration loading and path resolution for the UATD pipeline."""
+
+from src.config.constants import (
+    CLASS_COLORS,
+    CLASS_NAME_TO_ID,
+    ID_TO_CLASS_NAME,
+    OFFICIAL_SPLITS,
+    UATD_CLASSES,
+)
+from src.config.paths import PathConfig, detect_environment, load_path_config
+from src.config.settings import (
+    AugmentationConfig,
+    CheckpointingConfig,
+    DataConfig,
+    EvalConfig,
+    ExperimentConfig,
+    InferenceConfig,
+    LoggingConfig,
+    LossConfig,
+    ModelConfig,
+    OptimizerConfig,
+    TrainConfig,
+    TrainingParams,
+    ValidationConfig,
+    load_eval_config,
+    load_inference_config,
+    load_train_config,
+    load_validation_config,
+)
+
+__all__ = [
+    "AugmentationConfig",
+    "CLASS_COLORS",
+    "CLASS_NAME_TO_ID",
+    "CheckpointingConfig",
+    "DataConfig",
+    "EvalConfig",
+    "ExperimentConfig",
+    "ID_TO_CLASS_NAME",
+    "InferenceConfig",
+    "LoggingConfig",
+    "LossConfig",
+    "ModelConfig",
+    "OFFICIAL_SPLITS",
+    "OptimizerConfig",
+    "PathConfig",
+    "TrainConfig",
+    "TrainingParams",
+    "UATD_CLASSES",
+    "ValidationConfig",
+    "detect_environment",
+    "load_eval_config",
+    "load_inference_config",
+    "load_path_config",
+    "load_train_config",
+    "load_validation_config",
+]
