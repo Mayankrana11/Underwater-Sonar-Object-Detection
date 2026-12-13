@@ -1,0 +1,60 @@
+# =============================================================================
+# Evaluation and Inference Configuration for UATD Sonar Object Detection
+# =============================================================================
+
+evaluation:
+  # Official evaluation splits (Test 1 and Test 2 are always evaluated separately)
+  splits:
+    - "test1"
+    - "test2"
+  imgsz: 640
+  batch_size: 16
+  device: "auto"
+  workers: 4
+  # Confidence & NMS IoU thresholds for evaluation metrics
+  conf_threshold: 0.25
+  # Lower threshold used when computing full PR curves / mAP via Ultralytics val()
+  map_conf_threshold: 0.001
+  iou_threshold: 0.50
+  nms_iou_threshold: 0.60
+  max_det: 300
+  half: false
+  augment_tta: false
+  # Class imbalance analysis thresholds
+  rare_class_quantile: 0.30
+  # Qualitative prediction visualization settings
+  num_qualitative_samples: 24
+  include_failure_cases: true
+  save_predictions_json: true
+
+validation:
+  split: "val"
+  imgsz: 640
+  batch_size: 16
+  device: "auto"
+  workers: 4
+  conf_threshold: 0.25
+  map_conf_threshold: 0.001
+  iou_threshold: 0.50
+  nms_iou_threshold: 0.60
+  # Optional confidence threshold sweep on validation split only (NEVER on Test 1/2)
+  sweep_conf_thresholds:
+    - 0.15
+    - 0.25
+    - 0.35
+    - 0.50
+    - 0.65
+
+inference:
+  imgsz: 640
+  conf_threshold: 0.25
+  nms_iou_threshold: 0.50
+  max_det: 100
+  device: "auto"
+  half: false
+  augment_tta: false
+  save_annotated_images: true
+  save_json: true
+  save_csv: true
+  line_width: 2
+  show_confidence: true
