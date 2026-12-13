@@ -1,0 +1,185 @@
+
+# ==========================================
+# ECHOSCOPE - Git Ignore
+# Underwater Sonar Target Recognition
+# ==========================================
+
+
+# ------------------------------------------
+# DATASETS
+# ------------------------------------------
+
+# UATD dataset
+/UATD dataset/
+
+# Other datasets
+/datasets/
+/data/
+/raw_data/
+/processed_data/
+
+# Dataset archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+
+# ------------------------------------------
+# PYTHON
+# ------------------------------------------
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Type checking and linting
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+
+# ------------------------------------------
+# IDE AND EDITORS
+# ------------------------------------------
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+
+# ------------------------------------------
+# MACHINE LEARNING
+# ------------------------------------------
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.safetensors
+*.h5
+*.keras
+*.tflite
+
+# Training outputs
+/runs/
+/wandb/
+/mlruns/
+/lightning_logs/
+
+# TensorBoard
+logs/
+events.out.tfevents.*
+
+# Model export outputs
+/exports/
+
+
+# ------------------------------------------
+# YOLO
+# ------------------------------------------
+
+# YOLO training runs
+/runs/detect/
+/runs/train/
+/runs/segment/
+/runs/classify/
+
+# YOLO prediction outputs
+/runs/predict/
+
+
+# ------------------------------------------
+# EXPERIMENT RESULTS
+# ------------------------------------------
+
+# Generated predictions
+/predictions/
+/inference_results/
+
+# Generated visualizations
+/plots/
+/visualizations/
+
+# Temporary evaluation outputs
+/tmp/
+temp/
+
+
+# ------------------------------------------
+# LOGS
+# ------------------------------------------
+
+*.log
+logs/
+
+
+# ------------------------------------------
+# ENVIRONMENT VARIABLES / SECRETS
+# ------------------------------------------
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+secrets.json
+
+
+# ------------------------------------------
+# OS GENERATED FILES
+# ------------------------------------------
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+
+# ------------------------------------------
+# TEMPORARY FILES
+# ------------------------------------------
+
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
+.cache/
