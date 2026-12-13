@@ -1,0 +1,35 @@
+# =============================================================================
+# UATD (Underwater Acoustic Target Detection) YOLO Dataset Configuration
+# =============================================================================
+# Class names verified directly against official UATD XML annotations.
+# Canonical alphabetical ID ordering guarantees reproducible class IDs across
+# annotation conversion, training, validation, evaluation, and inference.
+#
+# NOTE:
+#   - `train` and `val` are derived EXCLUSIVELY from `UATD_Training`.
+#   - `test1` (`UATD_Test_1`) and `test2` (`UATD_Test_2`) are kept strictly
+#     separate and are NEVER used during training or hyperparameter selection.
+#   - `scripts/convert_annotations.py` generates an environment-resolved copy
+#     of this YAML inside the converted YOLO dataset directory (and split-specific
+#     evaluation YAMLs for Test 1 and Test 2).
+# =============================================================================
+
+path: /content/UATD/yolo_dataset
+train: images/train
+val: images/val
+test: images/test1
+test1: images/test1
+test2: images/test2
+
+nc: 10
+names:
+  0: ball
+  1: circle cage
+  2: cube
+  3: cylinder
+  4: human body
+  5: metal bucket
+  6: plane
+  7: rov
+  8: square cage
+  9: tyre
