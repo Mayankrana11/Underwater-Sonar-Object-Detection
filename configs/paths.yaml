@@ -1,0 +1,77 @@
+# =============================================================================
+# Central Path Configuration for UATD Underwater Sonar Object Detection
+# =============================================================================
+# All scripts resolve dataset, working, and output paths through this file
+# via `src.config.paths.load_path_config()`. Never hardcode machine-specific
+# paths in source code.
+# =============================================================================
+
+repository:
+  url: "https://github.com/Mayankrana11/Underwater-Sonar-Object-Detection.git"
+  name: "Underwater-Sonar-Object-Detection"
+
+dataset:
+  name: "UATD"
+  google_drive_folder_url: "https://drive.google.com/drive/folders/1uywaTOiIwdNFaeJRW3RVxAVQI_4ZTC92?usp=sharing"
+  google_drive_folder_id: "1uywaTOiIwdNFaeJRW3RVxAVQI_4ZTC92"
+  archives:
+    train: "UATD_Training.zip"
+    test1: "UATD_Test_1.zip"
+    test2: "UATD_Test_2.zip"
+  official_splits:
+    train: "UATD_Training"
+    test1: "UATD_Test_1"
+    test2: "UATD_Test_2"
+  images_subdir: "images"
+  annotations_subdir: "annotations"
+  image_extensions:
+    - ".bmp"
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+  annotation_extension: ".xml"
+
+# Environment-specific path profiles.
+# Active environment is selected via:
+#   1. Explicit CLI flag (--env colab | local)
+#   2. Environment variable UATD_ENV
+#   3. Automatic detection (checks for Google Colab runtime /content)
+environments:
+  colab:
+    # Mounted Google Drive root in Colab
+    drive_mount_root: "/content/drive"
+    # Directory in Drive containing the three UATD zip archives
+    # (Users may add the shared folder shortcut to MyDrive/UATD/archives or override via --drive-archives-dir)
+    drive_archives_dir: "/content/drive/MyDrive/UATD/archives"
+    # Fast ephemeral Colab local storage for extracted raw dataset & converted YOLO dataset
+    workspace_root: "/content/UATD"
+    extracted_dataset_dir: "/content/UATD/extracted_dataset"
+    yolo_dataset_dir: "/content/UATD/yolo_dataset"
+    # Local fast scratch area for active Ultralytics runs before/during Drive sync
+    local_runs_dir: "/content/UATD/runs"
+    # Persistent Google Drive storage for all important outputs
+    results_dir: "/content/drive/MyDrive/UATD/results"
+    audit_dir: "/content/drive/MyDrive/UATD/results/dataset_audit"
+    conversion_dir: "/content/drive/MyDrive/UATD/results/annotation_conversion"
+    experiments_dir: "/content/drive/MyDrive/UATD/results/experiments"
+    checkpoints_dir: "/content/drive/MyDrive/UATD/results/checkpoints"
+    evaluation_dir: "/content/drive/MyDrive/UATD/results/evaluation"
+    inference_dir: "/content/drive/MyDrive/UATD/results/inference"
+    logs_dir: "/content/drive/MyDrive/UATD/results/logs"
+
+  local:
+    # Paths relative to repository root (resolved dynamically at runtime)
+    drive_mount_root: ""
+    drive_archives_dir: "archives"
+    workspace_root: "."
+    extracted_dataset_dir: "UATD dataset"
+    yolo_dataset_dir: "processed_data/yolo_dataset"
+    local_runs_dir: "runs"
+    results_dir: "results"
+    audit_dir: "results/dataset_audit"
+    conversion_dir: "results/annotation_conversion"
+    experiments_dir: "results/experiments"
+    checkpoints_dir: "results/checkpoints"
+    evaluation_dir: "results/evaluation"
+    inference_dir: "results/inference"
+    logs_dir: "results/logs"
