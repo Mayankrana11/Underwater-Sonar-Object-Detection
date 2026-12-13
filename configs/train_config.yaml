@@ -1,0 +1,113 @@
+# =============================================================================
+# Training Configuration for UATD Underwater Sonar Object Detection
+# =============================================================================
+# Designed for PyTorch + Ultralytics YOLO transfer learning.
+# Every parameter can be overridden via CLI flags in `scripts/train.py`.
+# =============================================================================
+
+experiment:
+  name: "uatd_yolo11m_baseline"
+  description: "Transfer learning baseline on UATD underwater sonar imagery"
+  tags:
+    - "uatd"
+    - "sonar"
+    - "object-detection"
+  seed: 42
+  deterministic: true
+
+model:
+  # Easily swappable Ultralytics architecture (e.g., yolo11n.pt, yolo11s.pt,
+  # yolo11m.pt, yolo11l.pt, yolov8s.pt, yolov8m.pt, or custom .yaml)
+  architecture: "yolo11m.pt"
+  pretrained: true
+  # Freeze first N layers for transfer learning (0 = fine-tune all layers)
+  freeze: 0
+  # Optional path to resume training from an interrupted checkpoint (last.pt)
+  resume_checkpoint: null
+
+data:
+  # Path to YOLO dataset YAML (if null, resolved from central paths.yaml)
+  dataset_yaml: null
+  # Input image resolution (sonar images in UATD are ~1024px wide with variable height)
+  imgsz: 640
+  # Keep rectangular batches optional for variable aspect ratio sonar frames
+  rect: false
+  # Cache images in RAM ('ram'), disk ('disk'), or false (recommended for Colab memory safety)
+  cache: false
+  workers: 4
+  single_cls: false
+
+training:
+  epochs: 100
+  batch_size: 16
+  # Automatic mixed precision for faster GPU training in Colab
+  amp: true
+  # Device selection: "auto", "0", "0,1", or "cpu"
+  device: "auto"
+  # Early stopping patience (epochs without validation improvement)
+  patience: 20
+  # Close mosaic augmentation for final N epochs to refine box localization
+  close_mosaic: 10
+  # Gradient accumulation target (Ultralytics nominal batch size)
+  nbs: 64
+  # Multi-scale training
+  multi_scale: false
+  # Validate during training
+  val: true
+  plots: true
+
+optimizer:
+  # Supported: "auto", "SGD", "Adam", "AdamW", "NAdam", "RAdam", "RMSProp"
+  name: "AdamW"
+  lr0: 0.001
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  cos_lr: true
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+
+loss:
+  # Loss gain weights; slightly higher cls gain helps underrepresented sonar classes
+  box: 7.5
+  cls: 0.75
+  dfl: 1.5
+
+augmentation:
+  # Tuned for acoustic/sonar imagery:
+  # - Minimal hue shift (sonar uses intensity/colormap encodings, not natural RGB illumination)
+  # - Moderate brightness/contrast jitter simulates sonar gain/attenuation variations
+  # - Horizontal flip valid; vertical flip disabled (sonar range axis is directional)
+  # - Mosaic & Copy-Paste help address class imbalance for rare targets
+  enabled: true
+  hsv_h: 0.005
+  hsv_s: 0.20
+  hsv_v: 0.30
+  degrees: 5.0
+  translate: 0.10
+  scale: 0.40
+  shear: 2.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 0.8
+  mixup: 0.1
+  copy_paste: 0.15
+  erasing: 0.1
+
+checkpointing:
+  # Save periodic checkpoints every N epochs (in addition to best.pt and last.pt)
+  save_period: 10
+  # Sync checkpoints and logs from ephemeral Colab storage to Google Drive every N epochs
+  sync_to_drive_every_n_epochs: 5
+  # Keep last K periodic checkpoints to avoid filling Google Drive quota
+  max_periodic_checkpoints: 5
+
+logging:
+  save_json_metrics: true
+  save_csv_metrics: true
+  log_interval_epochs: 1
+  tensorboard: true
+  wandb_enabled: false
+  wandb_project: "uatd-sonar-detection"
